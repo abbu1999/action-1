@@ -7,3 +7,9 @@ jobs:
         steps:
             - name: Hello world
               run: echo "Hello World From Github Actions"
+
+            - name: list files
+              run: ls
+
+            - name: Read the workflow file
+              run: cat .github/workflows/Hello-World.yml  
