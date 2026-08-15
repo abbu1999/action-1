@@ -18,5 +18,8 @@ jobs:
                 ls
                 ls -ltrha
 
+            - name: Genrate the ASCII Artwork
+              run: cowsay -f dragon "run for cover" >> dragon.txt
+
             - name: Read the workflow file
-              run: cat .github/workflows/Hello-World.yml  
+              run: cat dragon.txt 
