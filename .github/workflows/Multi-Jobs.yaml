@@ -1,0 +1,20 @@
+name: Multi Jobs
+on: push
+jobs:
+  clone:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Clone The Repo
+        run: echo "cloning the repo"
+  test/build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Test The App
+        run: echo "npm test"
+      - name: Build The App
+        run: echo "npm build"
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy The App
+        run: echo "npm deploy"
