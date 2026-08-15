@@ -13,3 +13,4 @@ jobs:
         run: |
           chmod +x gen-ascii.sh
           ./gen-ascii.sh
+        #working-directory: .github/workflows
