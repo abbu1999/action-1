@@ -6,9 +6,7 @@ jobs:
     steps:
       - name: checkout
         uses: actions/checkout@v7
-      - name: install cowsay command
-        run: sudo apt-get install cowsay -y
-      - name: gen image with cowsay
-        run: cowsay -f dragon "DRAGON" > dragon.txt
-      - name: cat the ascii file
-        run: cat dragon.txt
+      - name: gen ascii image
+        run: |
+          chmod +x gen-ascii.sh
+          ./gen-ascii.sh
