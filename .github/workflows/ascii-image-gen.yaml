@@ -1,0 +1,14 @@
+name: Gen Ascii Image
+on: [push]
+jobs:
+  ascii-image-gen:
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout
+        uses: actions/checkout@v7
+      - name: install cowsay command
+        run: sudo apt-get install cowsay -y
+      - name: gen image with cowsay
+        run: cowsay -f dragon "DRAGON" > dragon.txt
+      - name: cat the ascii file
+        run: cat dragon.txt
