@@ -5,18 +5,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Clone The Repo
-        run: echo "cloning the repo"
+        run: echo "cloning the repo" > clone.txt
   test-build:
     needs: clone
     runs-on: ubuntu-latest
     steps:
       - name: Test The App
-        run: echo "npm test"
+        run: cat clone.txt
       - name: Build The App
-        run: echo "npm build"
+        run: echo "npm build" > build.txt
   deploy:
     needs: test-build
     runs-on: ubuntu-latest
     steps:
       - name: Deploy The App
-        run: echo "npm deploy"
+        run: cat build.txt
