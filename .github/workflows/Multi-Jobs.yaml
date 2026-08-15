@@ -7,6 +7,7 @@ jobs:
       - name: Clone The Repo
         run: echo "cloning the repo"
   test-build:
+    needs: clone
     runs-on: ubuntu-latest
     steps:
       - name: Test The App
@@ -14,6 +15,7 @@ jobs:
       - name: Build The App
         run: echo "npm build"
   deploy:
+    needs: test-build
     runs-on: ubuntu-latest
     steps:
       - name: Deploy The App
