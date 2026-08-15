@@ -6,7 +6,7 @@ jobs:
     steps:
       - name: Clone The Repo
         run: echo "cloning the repo"
-  test/build:
+  test-build:
     runs-on: ubuntu-latest
     steps:
       - name: Test The App
