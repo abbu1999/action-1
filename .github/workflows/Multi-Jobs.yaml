@@ -6,17 +6,35 @@ jobs:
     steps:
       - name: Clone The Repo
         run: echo "cloning the repo" > clone.txt
+      - name: Upload The App Repo Files
+        uses: actions/upload-artifact@v7
+        with:
+          name: app-clone-files
+          path: clone.txt
   test-build:
     needs: clone
     runs-on: ubuntu-latest
     steps:
+      - name: Download the App Repo Files
+        uses: actions/download-artifact@v8
+        with:
+          name: app-clone-files
       - name: Test The App
         run: cat clone.txt
       - name: Build The App
         run: echo "npm build" > build.txt
+      - name: Upload The Build
+        uses: actions/upload-artifact@v7
+        with:
+          name: app-build-files
+          path: build.txt
   deploy:
     needs: test-build
     runs-on: ubuntu-latest
     steps:
+      - name: Download The Build Files
+        uses: actions/download-artifact@v8
+        with:
+          name: app-build-files
       - name: Deploy The App
         run: cat build.txt
