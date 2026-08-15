@@ -3,6 +3,9 @@ on: [push]
 jobs:
   ascii-image-gen:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: .github/workflows
     steps:
       - name: checkout
         uses: actions/checkout@v7
