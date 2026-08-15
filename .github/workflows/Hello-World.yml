@@ -1,9 +1,9 @@
 name: My First Github Action Workflow
 
-on: [push,pull]
+on: [push]
 jobs:
     first-job:
-        runs_on: ubuntu-latest
+        runs-on: ubuntu-latest
         steps:
             - name: Hello world
               run: echo "Hello World From Github Actions"
