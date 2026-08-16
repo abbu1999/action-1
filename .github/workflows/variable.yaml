@@ -10,7 +10,7 @@ jobs:
           docker_username: abbu
           image_name: nginx
           tag_name: v1
-        run: echo 'docker build -t $container_reg/$docker_username/$image_name:$tag_name'
+        run: echo docker build -t $container_reg/$docker_username/$image_name:$tag_name
   job-veriables:
     env:
       container_reg: docker.io
@@ -19,4 +19,4 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Job Level Env Veriables (Job Level Scope - access any steps inside this job)
-        run: echo 'docker login -u $docker_username -p $docker_password'
+        run: echo docker login -u $docker_username -p $docker_password
