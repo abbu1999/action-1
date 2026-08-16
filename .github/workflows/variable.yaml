@@ -18,6 +18,7 @@ jobs:
           #tag_name: v1
         run: echo docker build -t $container_reg/$docker_username/$image_name:$tag_name
   job-veriables:
+    needs: step-veriables
     #env:
       #container_reg: docker.io
       #docker_username: abbu
